@@ -92,10 +92,6 @@ dialog .row{display:grid;gap:10px}
 dialog menu{display:flex;gap:8px;justify-content:flex-end;margin-top:14px;padding:0}
 .toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#000c;border:1px solid var(--line);padding:10px 18px;border-radius:99px;z-index:9;opacity:0;transition:.3s;pointer-events:none}
 .toast.show{opacity:1}
-.paidbtn{border-radius:99px;padding:3px 11px;font-size:.78rem}
-.paidbtn.ok{color:var(--green);border-color:var(--green)}
-.paidbtn.no{color:var(--red);border-color:var(--red)}
-.paidbtn[disabled]{cursor:default;opacity:.85}
 .desc{white-space:pre-line;color:var(--mut);font-size:.9rem;margin:0 0 10px}
 .desc.empty{opacity:.6;font-style:italic}
 .editdesc{padding:2px 8px;font-size:.8rem;margin-left:8px}
@@ -156,7 +152,7 @@ footer{text-align:center;color:var(--mut);font-size:.85rem;margin-top:50px}
 <dialog id="dlgPw">
   <form method="dialog" id="pwForm">
     <h3>🔒 Liberar edição</h3>
-    <p class="lockhint" style="margin-bottom:10px">Com a senha você inclui, edita e remove nomes e marca quem pagou a taxa de R$ 10.</p>
+    <p class="lockhint" style="margin-bottom:10px">Com a senha você inclui, edita e remove nomes.</p>
     <input id="pwInput" type="password" placeholder="Senha" autocomplete="current-password">
     <p id="pwErr" style="color:var(--red);font-size:.85rem;margin-top:8px;display:none">Senha incorreta.</p>
     <menu>
@@ -206,8 +202,7 @@ const CATS = [
   { id:'sobremesa', nome:'Sobremesas', emoji:'🍰', vagas:3, dica:'3 pessoas' },
 ];
 const SEED = { guests:[{"id":"s0","name":"Luana","status":"pend"},{"id":"s1","name":"Vini","status":"pend"},{"id":"s2","name":"Marlene","status":"pend"},{"id":"p34","name":"Álvaro","status":"pend"},{"id":"s3","name":"Lia","status":"pend"},{"id":"p0","name":"Marisa","status":"pend"},{"id":"p1","name":"Jorge","status":"pend"},{"id":"p2","name":"Vanessa","status":"pend"},{"id":"p3","name":"Gui","status":"pend"},{"id":"p4","name":"Sofia","status":"pend"},{"id":"p5","name":"Thomas","status":"pend"},{"id":"p6","name":"Helena","status":"pend"},{"id":"p7","name":"Luzia","status":"pend"},{"id":"p8","name":"Junior","status":"pend"},{"id":"p9","name":"Marcia","status":"pend"},{"id":"p10","name":"Tio","status":"pend"},{"id":"p11","name":"Cleide","status":"pend"},{"id":"p12","name":"Israel","status":"pend"},{"id":"p13","name":"Nereide","status":"pend"},{"id":"p14","name":"Hélio","status":"pend"},{"id":"p15","name":"Maiara","status":"pend"},{"id":"p16","name":"Danilo","status":"pend"},{"id":"p17","name":"Valdir","status":"pend"},{"id":"p18","name":"Marcia (2)","status":"pend"},{"id":"p19","name":"Milena","status":"pend"},{"id":"p20","name":"André","status":"pend"},{"id":"p21","name":"Luciane","status":"pend"},{"id":"p22","name":"Marcelo","status":"pend"},{"id":"p23","name":"Zé Luis","status":"pend"},{"id":"p24","name":"Eliane","status":"pend"},{"id":"p25","name":"Gervasio","status":"pend"},{"id":"p26","name":"Bruno","status":"pend"},{"id":"p27","name":"Michele","status":"pend"},{"id":"p28","name":"Isadora","status":"pend"},{"id":"p29","name":"Luiz","status":"pend"},{"id":"p30","name":"Nilson","status":"pend"},{"id":"p31","name":"Silvana","status":"pend"},{"id":"p32","name":"Letícia","status":"pend"},{"id":"p33","name":"Bruno (2)","status":"pend"},{"id":"p35","name":"Vô","status":"pend"},{"id":"p36","name":"Vó","status":"pend"},{"id":"p37","name":"Tio Vilmar","status":"pend"},{"id":"p38","name":"Tia Neira","status":"pend"},{"id":"p39","name":"Ju","status":"pend"},{"id":"p40","name":"Carlos","status":"pend"},{"id":"p41","name":"Gustavo","status":"pend"},{"id":"p42","name":"Ana","status":"pend"},{"id":"p43","name":"Tio Nenê","status":"pend"},{"id":"p44","name":"Vanusa","status":"pend"},{"id":"p45","name":"Vó Osvaldo","status":"pend"},{"id":"p46","name":"Vó Irene","status":"pend"},{"id":"t0","name":"Délcio","status":"pend"},{"id":"t1","name":"Janet","status":"pend"},{"id":"t2","name":"Vó Ana","status":"pend"},{"id":"t3","name":"Ana (2)","status":"pend"},{"id":"t4","name":"Marcelo (2)","status":"pend"},{"id":"t5","name":"Mariana","status":"pend"},{"id":"t6","name":"Gabi","status":"pend"},{"id":"n8r59al","name":"Vera","status":"pend"},{"id":"4cpb6r6","name":"Juarez","status":"pend"},{"id":"pyh5axj","name":"Olivia","status":"pend"},{"id":"igt3zxc","name":"Damares","status":"pend"},{"id":"zrzswus","name":"Isabela","status":"pend"},{"id":"t7kkj0c","name":"Erico","status":"pend"},{"id":"vj03whq","name":"Lisiele","status":"pend"},{"id":"zjxv5i9","name":"Alvinho","status":"pend"},{"id":"xbkw59s","name":"Maria Luiza","status":"pend"},{"id":"w0cd57w","name":"Júlia","status":"pend"}], claims:[] };
-const TAXA = 10; // taxa por pessoa, em reais
-// Senha da edição (nomes e pagamento): só o hash fica aqui, nunca a senha
+// Senha da edição (nomes e cardápio): só o hash fica aqui, nunca a senha
 const PW_SALT = 'ceia-natal-2026-794680052677e9c5';
 const PW_HASH = '7a4197e131a9060d31679b3e48f0c102ee9150f856affa4a18ae93694e349dad';
 // URL do Firebase Realtime Database (ex.: https://NOME-default-rtdb.firebaseio.com). Vazio = só neste aparelho
@@ -337,10 +332,6 @@ function editDesc(key,titulo){
 (deixe vazio para apagar)`,atual); if(t===null) return;
   mutate(s=>{ s.desc=s.desc||{}; const v=t.trim().slice(0,300); if(v) s.desc[key]=v; else delete s.desc[key]; });
 }
-function togglePaid(id){
-  if(!needAdmin()) return;
-  mutate(s=>{const g=s.guests.find(x=>x.id===id); if(g) g.paid=!g.paid;});
-}
 function release(id){ mutate(s=>{ s.claims=s.claims.filter(c=>c.id!==id); }); }
 
 let curCat=null;
@@ -377,8 +368,7 @@ function render(){
     <div class="stat"><b>${sim}</b><span>confirmados</span></div>
     <div class="stat"><b>${talvez}</b><span>talvez</span></div>
     <div class="stat"><b>${g.filter(x=>x.status==='pend').length}</b><span>sem resposta</span></div>
-    <div class="stat"><b>${ocup}/${totalVagas}</b><span>pratos garantidos</span></div>
-    <div class="stat"><b>${g.filter(x=>x.paid).length}</b><span>pagaram · R$ ${g.filter(x=>x.paid).length*TAXA}</span></div>`;
+    <div class="stat"><b>${ocup}/${totalVagas}</b><span>pratos garantidos</span></div>`;
 
   const label={on:'Lista compartilhada ativa · atualiza sozinha',err:'Sem conexão com a lista compartilhada',conectando:'Conectando…',local:'Lista só neste aparelho (compartilhamento ainda não configurado)'}[syncStatus];
   $('#sync').innerHTML=`<span><i class="dot ${syncStatus==='on'?'on':syncStatus==='err'?'err':''}"></i>${label}</span>`+
@@ -386,11 +376,10 @@ function render(){
     `<button class="ghost" onclick="copyLink()">🔗 Copiar link</button>`+
     `<button class="ghost" onclick="openBackup()">💾 Cópia</button>`+(admin?`<button class="ghost" onclick="lockAgain()">🔓 Edição liberada · Sair</button>`:`<button class="ghost" onclick="openUnlock()">🔒 Liberar edição</button>`)+`</span>`;
   $('#formGuest').style.display=admin?'':'none';
-  $('#lockHint').textContent=admin?'':`Para incluir, editar ou remover nomes e marcar o pagamento da taxa (R$ ${TAXA}), toque em "Liberar edição". Confirmar presença e escolher o prato é livre.`;
+  $('#lockHint').textContent=admin?'':`Para incluir, editar ou remover nomes, toque em "Liberar edição". Confirmar presença e escolher o prato é livre.`;
 
   $('#guests').innerHTML=g.length?g.map(x=>`
     <div class="guest"><span class="nm">${esc(x.name)}</span>
-      <button class="pill paidbtn ${x.paid?'ok':'no'}" ${admin?`onclick="togglePaid('${x.id}')" title="Alterar pagamento"`:'disabled title="Só com a senha"'}>${x.paid?'✔ Pago':`R$ ${TAXA} pendente`}</button>
       <span class="pill ${x.status}">${STAT[x.status]}</span>
       <select onchange="setStatus('${x.id}',this.value)" aria-label="Status de ${esc(x.name)}">
         ${Object.entries(STAT).map(([k,v])=>`<option value="${k}" ${k===x.status?'selected':''}>${v}</option>`).join('')}
